@@ -32,7 +32,7 @@ aa_projet_final/
 │   ├── 03_aspects_sentiment.ipynb      # Module 3 : Dictionnaire vs Embeddings, matrice avis×aspect
 │   ├── 04_non_supervise.ipynb          # Module 4 : k-moyennes, DBSCAN, FP-Growth
 │   ├── 05_enrichissement_croise.ipynb  # Module 5 : Jointure catalogue 2023, analyse MNAR
-│   └── 06_score_priorite.ipynb         # Module 6 : Livrable final & évaluation précision
+│   └── 06_score_priorite.ipynb         # Module 6 : Heuristique de priorité & diagnostic de précision
 ├── src/                           # Code source modulaire et réutilisable
 │   ├── __init__.py
 │   ├── data_loader.py             # Chargement, dédoublonnage métier, split temporel

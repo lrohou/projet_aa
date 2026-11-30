@@ -1,6 +1,7 @@
 """Exécute les notebooks ReviewScope depuis la ligne de commande."""
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -55,7 +56,12 @@ def run_notebook(module, sample_size=None):
     notebook_path = NOTEBOOKS_DIR / NOTEBOOKS[module]
     print(f"\n{'=' * 72}\nMODULE {module} — {notebook_path.name}\n{'=' * 72}", flush=True)
 
-    notebook = nbformat.read(notebook_path, as_version=4)
+    notebook_data = json.loads(notebook_path.read_text(encoding="utf-8"))
+    for cell_index, cell in enumerate(notebook_data["cells"]):
+        cell.setdefault("id", f"cell-{cell_index}")
+        if isinstance(cell.get("source"), list):
+            cell["source"] = "".join(cell["source"])
+    notebook = nbformat.from_dict(notebook_data)
     for cell in notebook.cells:
         if cell.cell_type == "code":
             cell.outputs = []
