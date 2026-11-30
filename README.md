@@ -1,4 +1,4 @@
-# ReviewScope 🔍
+# ReviewScope
 
 **Quels avis un vendeur doit-il lire en priorité ?**  
 *Projet final 8INF867 — Fondamentaux de l'apprentissage automatique (UQAC)*
@@ -32,7 +32,7 @@ aa_projet_final/
 │   ├── 03_aspects_sentiment.ipynb      # Module 3 : Dictionnaire vs Embeddings, matrice avis×aspect
 │   ├── 04_non_supervise.ipynb          # Module 4 : k-moyennes, DBSCAN, FP-Growth
 │   ├── 05_enrichissement_croise.ipynb  # Module 5 : Jointure catalogue 2023, analyse MNAR
-│   └── 06_score_priorite.ipynb         # Module 6 : Livrable final & évaluation précision@k
+│   └── 06_score_priorite.ipynb         # Module 6 : Livrable final & évaluation précision
 ├── src/                           # Code source modulaire et réutilisable
 │   ├── __init__.py
 │   ├── data_loader.py             # Chargement, dédoublonnage métier, split temporel
@@ -130,7 +130,7 @@ Pour explorer les visualisations et analyses pas à pas :
    - `03_aspects_sentiment.ipynb` : Extraction des thèmes (prix, emballage, goût, livraison...) et sentiment.
    - `04_non_supervise.ipynb` : k-moyennes, DBSCAN et règles d'association FP-Growth.
    - `05_enrichissement_croise.ipynb` : Jointure catalogue 2023 et analyse MCAR/MAR/MNAR.
-   - `06_score_priorite.ipynb` : Calcul du score final pondéré et évaluation par Précision@k.
+   - `06_score_priorite.ipynb` : Calcul du score final pondéré et évaluation par Précision.
 
 ---
 

@@ -206,7 +206,7 @@ def run_module_6():
         print(f"Extrait: {row['Text'][:150]}...")
 
     p_at_k = evaluate_precision_at_k(prod_df["IsHelpful"], scores.values, k_values=(3, 5))
-    print(f"\nPrécision@k sur votes réels : {p_at_k}")
+    print(f"\nPrécision sur votes réels : {p_at_k}")
     print("[OK] Module 6 terminé.")
 
 def main():
