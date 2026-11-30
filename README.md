@@ -83,13 +83,19 @@ python -m pip install -r requirements.txt
 
 Vous avez **deux façons** d'exécuter le projet :
 
-### Option A : Via la ligne de commande (Rapide & Automatisé)
+### Option A : Via la ligne de commande
 
-Un script orchestrateur `run_pipeline.py` permet d'exécuter n'importe quel module ou l'ensemble du pipeline :
+Le script `run_pipeline.py` exécute directement les notebooks, dans un noyau Python,
+et affiche dans le terminal leurs sorties texte et leurs erreurs. Les graphiques
+continuent d'être enregistrés dans `reports/figures/`; les notebooks sources ne sont
+pas modifiés par l'exécution. Jupyter, `nbclient` et `nbformat` doivent être installés
+(`python -m pip install -r requirements.txt`).
+
+Les notebooks sont lancés dans l'ordre avec `--all` :
 
 - **Exécuter tout le pipeline de bout en bout** :
   ```bash
-  python run_pipeline.py --all --sample 15000
+  python run_pipeline.py --all
   ```
 
 - **Exécuter un module spécifique** :
@@ -109,9 +115,17 @@ Un script orchestrateur `run_pipeline.py` permet d'exécuter n'importe quel modu
   # Module 4 : Clustering des avis négatifs et règles d'association
   python run_pipeline.py --module 4
 
+  # Module 5 : Enrichissement croisé et données manquantes
+  python run_pipeline.py --module 5
+
   # Module 6 : Génération de la liste prioritaire pour le vendeur
   python run_pipeline.py --module 6
   ```
+
+L'option `--sample` ajuste la taille de l'échantillon du module 2; sans cette option,
+la valeur définie dans le notebook est utilisée. Si les données nettoyées manquent,
+les modules qui en dépendent lancent d'abord le module 0. Le module 4 lance aussi le
+module 3 si sa matrice d'aspects n'existe pas.
 
 ---
 
