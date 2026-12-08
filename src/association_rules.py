@@ -18,22 +18,31 @@ def extract_negative_aspect_transactions(df, aspect_keywords=None):
     if "aspect" in cols_lower:
         asp_col = cols_lower["aspect"]
         sent_col = next(
-            (cols_lower[k] for k in ["sentiment", "polarity", "aspect_sentiment", "label"] if k in cols_lower),
+            (
+                cols_lower[k]
+                for k in ["review_sentiment", "sentiment", "polarity", "aspect_sentiment", "label"]
+                if k in cols_lower
+            ),
             None,
         )
         id_col = next(
-            (cols_lower[k] for k in ["review_id", "id", "index"] if k in cols_lower),
+            (cols_lower[k] for k in ["review_idx", "review_id", "id", "index"] if k in cols_lower),
             df.columns[0],
         )
 
-        if sent_col is not None:
-            # Filtre les mentions négatives (string "negatif"/"negative" ou score < 0)
-            if pd.api.types.is_numeric_dtype(df[sent_col]):
-                neg = df[df[sent_col] < 0].copy()
-            else:
-                neg = df[df[sent_col].astype(str).str.lower().str.startswith("neg")].copy()
+        if sent_col is None:
+            # Sans colonne de sentiment, on ne peut pas isoler les mentions négatives :
+            # on refuse plutôt que d'étiqueter « _neg » des mentions qui ne le sont pas.
+            raise ValueError(
+                "Aucune colonne de sentiment reconnue (review_sentiment, sentiment, polarity, "
+                f"aspect_sentiment, label). Colonnes disponibles : {list(df.columns)}"
+            )
+
+        # Filtre les mentions négatives (string "negatif"/"negative" ou score < 0)
+        if pd.api.types.is_numeric_dtype(df[sent_col]):
+            neg = df[df[sent_col] < 0].copy()
         else:
-            neg = df.copy()
+            neg = df[df[sent_col].astype(str).str.lower().str.startswith("neg")].copy()
 
         if neg.empty:
             return pd.DataFrame()
